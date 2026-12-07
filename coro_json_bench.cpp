@@ -1,4 +1,5 @@
 #include <boost/json.hpp>
+#include <boost/charconv.hpp> // for autolinking only
 #include <boost/core/lightweight_test.hpp>
 #include <fstream>
 #include <chrono>
@@ -43,6 +44,8 @@ std::string serialize_cobalt_promise_buf( std::string_view name, boost::json::va
 std::string serialize_cobalt_promise_2_str( std::string_view name, boost::json::value const& jv );
 std::string serialize_cobalt_promise_2_file( std::string_view name, boost::json::value const& jv );
 std::string serialize_cobalt_promise_2_buf( std::string_view name, boost::json::value const& jv );
+
+std::string serialize_std_generator_str( std::string_view name, boost::json::value const& jv );
 
 std::string serialize_std_generator_cobalt_str( std::string_view name, boost::json::value const& jv );
 std::string serialize_std_generator_cobalt_file( std::string_view name, boost::json::value const& jv );
@@ -91,6 +94,9 @@ int main()
 	bench( "serialize_cobalt_promise_2_str", serialize_cobalt_promise_2_str, jv );
 	bench( "serialize_cobalt_promise_2_file", serialize_cobalt_promise_2_file, jv );
 	bench( "serialize_cobalt_promise_2_buf", serialize_cobalt_promise_2_buf, jv );
+	std::cout << std::endl;
+
+	bench( "serialize_std_generator_str", serialize_std_generator_str, jv );
 	std::cout << std::endl;
 
 	bench( "serialize_std_generator_cobalt_str", serialize_std_generator_cobalt_str, jv );

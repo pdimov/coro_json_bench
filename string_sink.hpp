@@ -6,7 +6,7 @@
 
 namespace boost::capy
 {
-    struct io_env;
+    struct await_context;
 };
 
 struct string_sink
@@ -31,7 +31,7 @@ struct string_sink
         }
 
         // capy IoAwaitable
-        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::io_env const* /*env*/) const noexcept
+        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::await_context const* /*env*/) const noexcept
         {
             return h;
         }

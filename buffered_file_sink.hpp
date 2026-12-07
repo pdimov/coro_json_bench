@@ -7,7 +7,7 @@
 
 namespace boost::capy
 {
-    struct io_env;
+    struct await_context;
 };
 
 struct buffered_file_sink
@@ -57,7 +57,7 @@ struct buffered_file_sink
         }
 
         // capy IoAwaitable
-        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::io_env const* /*env*/) const noexcept
+        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::await_context const* /*env*/) const noexcept
         {
             return this->await_suspend( h );
         }
@@ -92,7 +92,7 @@ struct buffered_file_sink
         }
 
         // capy IoAwaitable
-        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::io_env const* /*env*/) const noexcept
+        std::coroutine_handle<> await_suspend( std::coroutine_handle<> h, boost::capy::await_context const* /*env*/) const noexcept
         {
             return this->await_suspend( h );
         }

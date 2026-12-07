@@ -156,6 +156,18 @@ std::generator<std::string_view, std::string> serialize( boost::json::value cons
 
 } // unnamed namespace
 
+std::string serialize_std_generator_str( std::string_view /*name*/, boost::json::value const& jv )
+{
+    std::string str;
+
+    for( auto const& sv: ::serialize( jv ) )
+    {
+        str += sv;
+    }
+
+    return str;
+}
+
 std::string serialize_std_generator_cobalt_str( std::string_view /*name*/, boost::json::value const& jv )
 {
     string_sink ws;

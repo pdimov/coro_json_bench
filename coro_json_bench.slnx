@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="coro_json_bench.vcxproj" />
+  <Project Path="coro_json_bench.vcxproj" Id="df8fb649-715b-4858-91dc-9805e6c2664b" />
 </Solution>
