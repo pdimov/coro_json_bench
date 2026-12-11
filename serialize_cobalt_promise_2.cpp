@@ -67,12 +67,13 @@ template<class WriteSink> boost::cobalt::promise<void> write( std::string_view v
 
     for( std::size_t i = 0;; )
     {
-        std::size_t j = v.find_first_of( "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1A\x1B\x1C\x1D\x1E\x1F\"\\", i );
+        // std::size_t j = v.find_first_of( "\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1A\x1B\x1C\x1D\x1E\x1F\"\\", i );
+        // if( j == std::string_view::npos ) j = v.size();
 
-        if( j == std::string_view::npos )
-        {
-            j = v.size();
-        }
+        constexpr auto needs_quoting = []( char ch ){ return ( ch >= 0x01 && ch <= 0x1F ) || ch == '\"' || ch == '\\'; };
+
+        std::size_t j = i;
+        while( j < v.size() && !needs_quoting( v[ j ] ) ) ++j;
 
         if( j > i )
         {
